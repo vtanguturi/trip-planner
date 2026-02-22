@@ -1,3 +1,4 @@
+step*.sh
 # Secrets
 .env.local
 *.db
