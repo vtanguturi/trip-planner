@@ -4,14 +4,24 @@ API — FastAPI App
 Runs locally via: uvicorn api.main:app --reload --port 8000
 Phase 2: Mangum handler added here for Lambda.
 """
+import os
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
 from api.routes import profile, wishlist, suggestions, polling
-import os
+from db.init_db import init_db
 
-app = FastAPI(title="Trip Planner API", version="0.1.0")
 
-# CORS — reads allowed origin from env so local and cloud work identically
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    yield
+
+
+app = FastAPI(title="Trip Planner API", version="0.1.0", lifespan=lifespan)
+
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
 
 app.add_middleware(
@@ -22,10 +32,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(profile.router, prefix="/profile", tags=["profile"])
-app.include_router(wishlist.router, prefix="/wishlist", tags=["wishlist"])
-app.include_router(suggestions.router, prefix="/suggestions", tags=["suggestions"])
-app.include_router(polling.router, prefix="/polling", tags=["polling"])
+app.include_router(profile.router,     prefix="/api/profile",     tags=["profile"])
+app.include_router(wishlist.router,    prefix="/api/wishlist",    tags=["wishlist"])
+app.include_router(suggestions.router, prefix="/api/suggestions", tags=["suggestions"])
+app.include_router(polling.router,     prefix="/api/polling",     tags=["polling"])
 
 
 @app.get("/health")
