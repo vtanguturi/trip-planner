@@ -1,0 +1,11 @@
+{
+  "departure_airport": "JFK",
+  "budget_usd": 2000.0,
+  "flight_preference": "nonstop_only",
+  "trip_types": ["sporting_event", "vacation", "day_trip"],
+  "min_trip_days": 2,
+  "max_trip_days": 14,
+  "blackout_dates": [],
+  "preferred_travel_months": [],
+  "notes": null
+}
