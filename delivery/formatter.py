@@ -1,14 +1,13 @@
 """
 Delivery — Suggestion Formatter
-================================
-Input:  list[TripSuggestion]
-Output: formatted output (terminal or API response payload)
-
-Contract: format_suggestions(suggestions) -> list[dict]
+=================================
+Serializes TripSuggestion objects into frontend-ready dicts.
+Thin layer — Pydantic handles most of this, but this is the
+place to add any presentation-level transformations.
 """
+from __future__ import annotations
 from models import TripSuggestion
 
 
 def format_suggestions(suggestions: list[TripSuggestion]) -> list[dict]:
-    # TODO: serialize suggestions into frontend-ready dicts
-    raise NotImplementedError
+    return [s.model_dump(mode="json") for s in suggestions]
