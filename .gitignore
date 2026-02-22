@@ -1,0 +1,24 @@
+# Secrets
+.env.local
+*.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+dist/
+*.egg-info/
+
+# Node
+web/node_modules/
+web/dist/
+
+# Terraform (Phase 2)
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.backup
+
+# OS
+.DS_Store
