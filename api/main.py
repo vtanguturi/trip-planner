@@ -2,7 +2,7 @@
 API — FastAPI App
 ==================
 Runs locally via: uvicorn api.main:app --reload --port 8000
-Phase 2: Mangum handler added here for Lambda.
+Phase 2: add Mangum handler here for Lambda deployment.
 """
 import os
 from contextlib import asynccontextmanager
