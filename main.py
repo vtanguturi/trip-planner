@@ -8,14 +8,28 @@ Run with: python main.py
 """
 import uvicorn
 from db.init_db import init_db
+from db.base import SessionLocal
 from delivery.scheduler import start_scheduler
-from polling.runner import poll_item
 
 
 def polling_job():
     """Called by the scheduler on each interval."""
-    # TODO: load all active wishlist items + user profile, run poll_item for each
+    from ingestion.store import load_wishlist_items
+    from polling.runner import poll_all
+    from polling.store import save_snapshot
+    from profile.loader import load_profile
+
     print("⏰ Polling job triggered...")
+    db = SessionLocal()
+    try:
+        profile   = load_profile()
+        items     = load_wishlist_items(db)
+        snapshots = poll_all(items, profile)
+        for snapshot in snapshots:
+            save_snapshot(snapshot, db)
+        print(f"✅ Polled {len(snapshots)} items.")
+    finally:
+        db.close()
 
 
 if __name__ == "__main__":
